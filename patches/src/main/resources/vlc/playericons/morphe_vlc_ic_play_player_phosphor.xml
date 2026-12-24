@@ -1,0 +1,15 @@
+<!--
+    Source: https://raw.githubusercontent.com/phosphor-icons/core/main/assets/regular/play.svg
+    License: MIT (Phosphor Icons / Ionic / Microsoft Fluent UI System Icons).
+    Converted to an Android vector drawable for the VLC Morphe icon style patch.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:tint="#FFFFFF"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z" />
+</vector>

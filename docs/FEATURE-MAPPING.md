@@ -98,9 +98,18 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
   the in-player playlist panel) and a configurable HUD shade (stock start
   color #CB000000 = 80% black). The thumb color of
   the seekbar (icon-adjacent styling) is covered by "Seekbar customization".
-- Roadmap: swapping the `ic_player_*` icon set for a custom pack (drawable
-  replacement), and true blur behind the controls via RenderEffect in an
-  `.mpe`.
+- **Update: implemented - "Player icon style"** (bytecode + extension). An
+  in-app picker with six open-source families: Phosphor thin / light /
+  regular / bold, Microsoft Fluent UI regular and Ionic outline, bundled as
+  55 white 32dp vector drawables (`morphe_vlc_<vlc icon>_<style>`) for the
+  play, pause, previous, next, rewind-10, forward-10, ratio, menu and audio
+  track buttons. Covered icons a family does not carry keep VLC's own, like
+  the YouTube patch treats partial styles. Hooks: the end of
+  `VideoPlayerOverlayDelegate.initOverlay()` (layout-inflated buttons),
+  `ImageView.setImageResource` calls of the overlay delegate (play/pause),
+  and `ContextCompat`/`AppCompatResources.getDrawable` calls of the
+  `gui.video` classes (orientation + cast buttons, which VLC sets from code).
+- Roadmap: true blur behind the controls via RenderEffect in an `.mpe`.
 
 ## 5. Notification media controls
 
@@ -150,9 +159,22 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
   `app:key`). Defaults only apply when
   the preference has never been written (fresh install / cleared data) -
   documented in the patch.
-- Roadmap: press-to-swipe precision refinements (swipe activation threshold)
-  need touch-code changes - `.mpe` territory; not planned for now since VLC's
-  implementation is already decent.
+- **Update: implemented - "Advanced player gestures"** (bytecode + extension).
+  A Morphe-style gesture engine is injected at the head of
+  `VideoTouchDelegate.onTouchEvent` (matched by
+  `onTouchEvent(MotionEvent)Z` + the `ScaleGestureDetector.onTouchEvent`
+  call), and controls the player through a `PlayerHook` patch interface
+  added to `VideoPlayerActivity` (time/length/seek/rate/volume/overlay
+  accessors, mapped onto the real methods - note the mangled internal
+  getters of the release build, e.g. `getFov$vlc_android_release`). It adds
+  tap-to-seek zones, hold-to-seek (sides), hold-for-speed (center, replaces
+  VLC fastplay while enabled), an advanced slide-to-seek with a 1-10 minute
+  limit and volume/brightness swipes with sensitivity, press-to-engage and
+  haptics - all in-app settings. The gestures it takes over are masked out of
+  VLC's `touchControls` flag set through a `TouchDelegateHook` interface, so
+  VLC and the engine never double-handle a touch; pinch-zoom, the 3-finger
+  screenshot, the locked state, the playlist panel and 360° panning stay
+  with VLC.
 
 ## 7. Caption customization
 
@@ -172,9 +194,14 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
 - Status: **Added - "Subtitle defaults"**: bold, size (16/19/25/32/40) and
   boxed background defaults. Same "defaults only apply on fresh data" caveat as
   the gestures patch.
-- Roadmap: custom TTF subtitle font (VLC renders text with libVLC/engine
-  styling; a font asset + settings default could ship in an `.mpe`). The
-  YouTube-specific parts (auto-translate, PiP captions) do not apply.
+- **Update: implemented - "Custom subtitle font"** (bytecode + extension). A
+  font picker (TTF/OTF, validated by file header) copies the picked font
+  into the app's private storage, and a hook at the return of
+  `VLCOptions.getLibOptions()` appends `--freetype-font=<path>` when the
+  switch is on: VLC's freetype renderer treats the option value as a file
+  path first and a family name second. The font applies to media opened
+  after the libVLC options change (restart playback). The YouTube-specific
+  parts (auto-translate, PiP captions) do not apply.
 
 ## 8. Appearance (glass menus, snack bar, fonts, theming)
 
@@ -243,7 +270,11 @@ patch's sub-settings - without adding any in-app preference UI to VLC.
 |---|---|---|
 | Ambient mode | frame sampling + blur | libVLC video callbacks -> downsample -> RenderEffect blur behind `player_root` |
 | True blur glass (nav bar, chips, menus) | RenderEffect hooks | inflate-hook key views, apply blur effect on Android 12+ |
-| Custom font file (app + subtitles) | font asset | merge TTF via addresources, override `fontFamily` defaults |
+| Custom font file (app UI) | font asset | subtitles font is done (see 7); the app UI font would need a `fontFamily` default override |
+| In-app settings | done | "Morphe in-app settings" hosts Morphe screens inside VLC's own settings activity |
+| Custom seekbar thumb | done | "Custom seekbar thumb" injects into `AccessibleSeekBar.initialize()`, image/GIF picker + fit-seekbar scaling |
+| Player icon styles | done | "Player icon style", six families, see section 4 |
+| Advanced gestures | done | "Advanced player gestures", see section 6 |
 | Rounded floating nav pill | new drawable | ship rounded translucent drawable, point `bottom_navigation_background` at it |
 | Seekbar thumbnail preview | frame extraction | `MediaMetadataRetriever` overlay while scrubbing (local files) |
 | Extra overlay buttons | inflate hook | `.mpe` view added to `quick_actions_container` ChipGroup |
@@ -263,3 +294,36 @@ source links are upstream.
 | `res/drawable/bottom_navigation_background.xml` + `_dark.xml`, `@+id/navigation` in `res/layout/main.xml` | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/layout/main.xml | Glass navigation bar |
 | `org.videolan.vlc.gui.helpers.NotificationHelper#createPlaybackNotification` (`setOngoing(Z)`, `seekInCompactView` param index 11) | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/src/org/videolan/vlc/gui/helpers/NotificationHelper.kt | Media notification controls |
 | `design_snackbar_background_color` (Material lib color, merged into res/values/colors.xml) | Material Components library | Appearance & snack bar |
+
+
+---
+
+## In-app settings architecture (implemented)
+
+The five new patches share one architecture, ported from the shared settings
+framework of the official Morphe patches to VLC's own settings UI:
+
+- `app.vlc.patches.misc.settings.MorphePreferences` is a small declaration
+  DSL (screens, categories, switches, sliders, lists, custom extension
+  preferences). Patches declare their preferences in their execute block.
+- The **Morphe in-app settings** patch hooks the start of
+  `PreferencesFragment.onPreferenceTreeClick` (matched by
+  `onPreferenceTreeClick(Preference)Z` + the `"directories"` string of the
+  root screen's key handling), so a click on the "morphe_settings" entry it
+  appended to `res/xml/preferences.xml` opens `MorpheSettingsFragment`.
+- The fragments (`app.vlc.extension.settings.MorpheSettingsFragment`,
+  `MorpheScreenFragment`) inflate the screens the finalization block
+  serializes into `res/xml/morphe_vlc_prefs_<screen>.xml`, with strings
+  appended to `res/values/strings.xml` and list entries to
+  `res/values/arrays.xml`. They navigate exactly like VLC's own screens:
+  `getSupportFragmentManager().beginTransaction().replace(R.id.fragment_placeholder, ...).addToBackStack("main")`.
+- Values live in their own `morphe_vlc` SharedPreferences file
+  (`app.vlc.extension.settings.MorpheSettings`), so export/import and VLC's
+  own backup logic are untouched.
+- The file pickers (font, thumb image) are `ImportFilePreference` subclasses;
+  the fragment hosts the SAF `ActivityResultLauncher` and routes the picked
+  file back to the preference, which validates it by header bytes / decode
+  bounds and copies it into the app's private storage.
+- `patch()`-time Morphe Manager options remain available for the older
+  patches; the new patches configure everything in-app instead, which is
+  the model the YouTube patches use.

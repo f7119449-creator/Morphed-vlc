@@ -1,0 +1,21 @@
+<!--
+    Source: https://raw.githubusercontent.com/ionic-team/ionicons/main/src/svg/play-skip-forward-outline.svg
+    License: MIT (Phosphor Icons / Ionic / Microsoft Fluent UI System Icons).
+    Converted to an Android vector drawable for the VLC Morphe icon style patch.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:tint="#FFFFFF"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="32"
+            android:pathData="M112,111V401c0,17.44,17,28.52,31,20.16l247.9-148.37c12.12-7.25,12.12-26.33,0-33.58L143,90.84C129,82.48,112,93.56,112,111Z" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="32"
+            android:pathData="M400,80 L400,432"
+            android:strokeLineCap="round" />
+</vector>

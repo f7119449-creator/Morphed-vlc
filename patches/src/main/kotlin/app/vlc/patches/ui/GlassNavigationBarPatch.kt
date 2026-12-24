@@ -59,10 +59,15 @@ val glassNavigationBarPatch = patch(
 
     val labels by stringOption(
         key = "labels",
+        // These strings are encoded into binary XML and must exactly match the
+        // enum entries of the material labelVisibilityMode attribute in the
+        // app's resource table: auto (-1), unlabeled (0), labeled (1),
+        // selected (2). Any other value fails to encode with
+        // "Invalid attribute enum/flag/value".
         values = mapOf(
             "Show all labels" to "labeled",
             "Selected tab only" to "selected",
-            "Icons only" to "never",
+            "Icons only" to "unlabeled",
         ),
         title = "Item labels",
         description = "Overrides the visibility of the tab labels. Leave unset to keep "

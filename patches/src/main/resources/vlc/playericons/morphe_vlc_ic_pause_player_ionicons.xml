@@ -1,0 +1,24 @@
+<!--
+    Source: https://raw.githubusercontent.com/ionic-team/ionicons/main/src/svg/pause-outline.svg
+    License: MIT (Phosphor Icons / Ionic / Microsoft Fluent UI System Icons).
+    Converted to an Android vector drawable for the VLC Morphe icon style patch.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:tint="#FFFFFF"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="32"
+            android:pathData="M176,96 h16 v320 h-16 z"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="32"
+            android:pathData="M320,96 h16 v320 h-16 z"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+</vector>
