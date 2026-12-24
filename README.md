@@ -52,13 +52,11 @@ bundle compiles against Morphe Patcher 2.9.0. The full per-feature mapping
 [docs/FEATURE-MAPPING.md](docs/FEATURE-MAPPING.md).
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/f7119449-creator/Morphed-vlc/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**14 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release. -->
-
-#### A list of your patches will automatically be shown here after your first patches release is created.
-
-&nbsp;
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**VLC**](PATCHES.md#vlc-orgvideolanvlc) | 14 | `3.6.4`, `3.6.2` | [`org.videolan.vlc`](https://play.google.com/store/apps/details?id=org.videolan.vlc) |
 <!-- PATCHES_END -->
 
 ## 🚀 Getting this into Morphe Manager
