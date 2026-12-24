@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/f7119449-creator/Morphed-vlc/compare/v1.0.0...v1.1.0) (2026-12-24)
+
+### ✨ New Features
+
+* add VLC 2.0.0 feature patches ([e0e0b12](https://github.com/f7119449-creator/Morphed-vlc/commit/e0e0b1214b069e912d66c96adfb38ad2791587cc))
+
 ## 1.0.0 (2026-12-24)
 
 ### ✨ New Features

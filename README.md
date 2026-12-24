@@ -79,11 +79,11 @@ extension. Patch-time options in Morphe Manager (colors, opacities, defaults)
 complement the in-app settings for everything that needs a rebuild.
 
 <!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/f7119449-creator/Morphed-vlc/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**14 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0](https://github.com/f7119449-creator/Morphed-vlc/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**19 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**VLC**](PATCHES.md#vlc-orgvideolanvlc) | 14 | `3.6.4`, `3.6.2` | [`org.videolan.vlc`](https://play.google.com/store/apps/details?id=org.videolan.vlc) |
+| 1 | [**VLC**](PATCHES.md#vlc-orgvideolanvlc) | 19 | `3.6.4`, `3.6.2` | [`org.videolan.vlc`](https://play.google.com/store/apps/details?id=org.videolan.vlc) |
 <!-- PATCHES_END -->
 
 ## 🚀 Getting development started
