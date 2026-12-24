@@ -1,0 +1,794 @@
+{
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "0.1.0",
+  "patches": [
+    {
+      "name": "Appearance & snack bar",
+      "description": "Restyles the snack bar color and the player title font. Inspired by the Morphe 'Glass menus', 'Custom font' and 'Theme' patches.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "snackbarColor",
+          "title": "Snack bar color",
+          "description": "Hex color (#RRGGBB or #AARRGGBB) for every snack bar in the app. Leave empty to keep the stock dark snack bar.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "playerTitleFont",
+          "title": "Player title font",
+          "description": "Font family of the media title in the player HUD. Leave unset to keep 'sans-serif-light'.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": {
+            "Light (VLC default)": "sans-serif-light",
+            "Regular": "sans-serif",
+            "Medium": "sans-serif-medium",
+            "Condensed": "sans-serif-condensed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom branding (app name)",
+      "description": "Changes the VLC app name shown in the launcher, the system app list and on the About screen. Set at least one option.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Replaces the short app name (currently 'VLC') used by the launcher and the system app list. Leave empty to keep it.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "appNameFull",
+          "title": "Full app name",
+          "description": "Replaces the long name on the About screen (currently 'VLC for Android'). Leave empty to keep it.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Disable audio ducking",
+      "description": "Keeps VLC at full volume when short notification sounds play over playback. VLC ducks its volume for notifications and hides the built-in toggle on Android 8+, so without this patch ducking cannot be turned off on modern Android.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable update checks",
+      "description": "Prevents VLC from checking for newer versions and showing the update dialog.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Gestures & playback controls",
+      "description": "Enables VLC's hidden fast-play (press and hold to speed up), the rewind/forward seek buttons and the brightness gesture by default, and tunes the fast-play strength and double-tap seek distance. Inspired by the Morphe YouTube gesture patches.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "enableFastplay",
+          "title": "Fast play by default",
+          "description": "Press and hold to temporarily speed up playback (VLC's answer to YouTube's press-to-speed-up). Applies on fresh installs / cleared data.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "fastplaySpeed",
+          "title": "Fast play speed (%)",
+          "description": "How much faster playback gets while fast play is held, 11 to 80 (VLC's SeekBarPreference range). Keep 20 for VLC's default.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 20,
+          "values": null
+        },
+        {
+          "key": "seekButtons",
+          "title": "Show rewind / forward buttons",
+          "description": "Shows the seek buttons in the bottom player HUD, using the jump delay configured in VLC settings.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "brightnessGesture",
+          "title": "Brightness gesture by default",
+          "description": "Turns on the left-edge brightness swipe gesture on fresh installs (VLC ships it disabled).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "doubleTapSeekSeconds",
+          "title": "Double-tap seek (seconds)",
+          "description": "Default jump distance for double-tap-to-seek, 5 to 60 seconds. Keep 10 to leave VLC's default untouched.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 10,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Glass navigation bar",
+      "description": "Translucent glass-style bottom navigation bar with opacity and label sub-settings. Inspired by the Morphe 'Glass navigation bar' patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "opacityPercent",
+          "title": "Bar opacity (%)",
+          "description": "How opaque the bar surface is, 10 to 95. Lower = more see-through.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 65,
+          "values": null
+        },
+        {
+          "key": "labels",
+          "title": "Item labels",
+          "description": "Overrides the visibility of the tab labels. Leave unset to keep VLC's default (labeled).",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": {
+            "Show all labels": "labeled",
+            "Selected tab only": "selected",
+            "Icons only": "never"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Glass player controls",
+      "description": "Tunes the translucency of the player surfaces: quick action chips, playlist panel and the HUD gradient behind the bottom controls. Inspired by the Morphe YouTube 'Glass player control buttons' patch (blur itself needs an extension and is not included).",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "surfaceOpacityPercent",
+          "title": "Player surface opacity (%)",
+          "description": "Opacity of the player surface color (@color/playerbackground, base #141414): affects the quick action chips and the in-player playlist panel. Stock is 75%. 0 keeps the stock value.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 55,
+          "values": null
+        },
+        {
+          "key": "hudShadePercent",
+          "title": "HUD shade strength (%)",
+          "description": "Opacity of the black gradient behind the bottom controls, 0 to 100. 80 matches the stock gradient; raise it for more readable controls, 0 keeps the stock gradient.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 80,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Hide donation card",
+      "description": "Hides the 'Become a supporter' donation card from the About and More screens.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material 3 theme (experimental)",
+      "description": "Switches the base app themes from Material Components (M2) to Material 3.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Media notification controls",
+      "description": "Lets you swipe the playback notification away while media plays, and/or always shows rewind/forward in the compact notification. Inspired by the Morphe 'Media notification controls' patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "dismissible",
+          "title": "Dismissible while playing",
+          "description": "The playback notification can be swiped away during playback; audio keeps playing in the background.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "compactSeekControls",
+          "title": "Rewind/forward in compact view",
+          "description": "For seekable media, the collapsed notification always shows rewind / play-pause / forward instead of previous / play-pause / next.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Remove What's New popup",
+      "description": "Removes the 'What's New' bottom sheet that VLC shows after updating the app.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Seekbar customization",
+      "description": "Sets a custom color and thickness for the video player seekbar and its thumb. Inspired by the Morphe YouTube 'Seekbar color' patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "accentColor",
+          "title": "Progress / thumb color",
+          "description": "Hex color (#RRGGBB or #AARRGGBB) for the played part of the seekbar and the thumb. Leave empty to keep VLC orange.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "trackColor",
+          "title": "Track / buffer color",
+          "description": "Hex color for the unplayed track and the buffered part. Leave empty to keep the original translucent grey.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "thicknessDp",
+          "title": "Track thickness (dp)",
+          "description": "Track height in dp, 2 to 16. 0 keeps the stock @dimen/seekbar_height.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subtitle defaults",
+      "description": "Changes the default subtitle style: bold, size and boxed background. Inspired by the Morphe YouTube 'Captions' patch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "boldByDefault",
+          "title": "Bold subtitles by default",
+          "description": "Turns on the 'bold' subtitle setting on fresh installs.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "sizeByDefault",
+          "title": "Subtitle size by default",
+          "description": "Default entry of the subtitle size setting. 'L (25)' (the option default) is a bit larger than VLC's own stock default of 16 for better readability; pick 'S (16)' to keep VLC's stock default.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "25",
+          "values": {
+            "XXL (40)": "40",
+            "XL (32)": "32",
+            "L  (25)": "25",
+            "M  (19)": "19",
+            "S  (16)": "16",
+            "XS (13)": "13",
+            "XXS (10)": "10"
+          }
+        },
+        {
+          "key": "backgroundByDefault",
+          "title": "Boxed background by default",
+          "description": "Draws subtitles on a solid background box (helps on busy or low-contrast videos).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Video player UI toolkit (stub)",
+      "description": "Experimental stub that lists the player layout resources as a starting point for modern player UI patches.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
+}
