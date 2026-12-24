@@ -12,14 +12,15 @@ Patches for apps I like.
 Click the button below, or manually add this repo url to Morphe Manager:
 
 ```
-https://github.com/your-username/morphe-vlc-patches
+https://github.com/f7119449-creator/Morphed-vlc
 ```
 
-> ⚠️ **One required edit before your first push:** replace `your-username`
-> above and in `patches/build.gradle.kts` (`about { source = ... }`) with your
-> real GitHub username. Morphe Manager reads the bundle metadata and release
-> URL from exactly this repository — a wrong URL is the #1 cause of
-> "unnamed, patch metadata not found" in Manager.
+> ℹ️ The bundle name, version and download URL shown in Morphe Manager come
+> from the `about { ... }` block in `patches/build.gradle.kts` and from the
+> `patches-bundle.json` file that `release.yml` publishes with every release.
+> A wrong `about { source = ... }` URL is the #1 cause of
+> "unnamed, patch metadata not found" in Manager — it must point at exactly
+> this repository.
 
 <a href="https://morphe.software/add-source?github=f7119449-creator/Morphed-vlc">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">

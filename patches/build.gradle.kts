@@ -20,7 +20,7 @@ patches {
         name = "VLC Morphe Patches"
         description = "Morphe patches for VLC for Android (org.videolan.vlc): nags, " +
                 "branding, gestures, glass UI, notification controls and more."
-        source = "https://github.com/f7119449-creator/morphe-vlc-patches"
+        source = "https://github.com/f7119449-creator/Morphed-vlc"
         author = "VLC Morphe Patches contributors"
         contact = "na"
         website = "na"
