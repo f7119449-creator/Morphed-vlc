@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T19:09:25",
-  "description": "## [1.1.0](https://github.com/f7119449-creator/Morphed-vlc/compare/v1.0.0...v1.1.0) (2026-12-24)\n\n### ✨ New Features\n\n* add VLC 2.0.0 feature patches ([e0e0b12](https://github.com/f7119449-creator/Morphed-vlc/commit/e0e0b1214b069e912d66c96adfb38ad2791587cc))",
-  "download_url": "https://github.com/f7119449-creator/Morphed-vlc/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-25T13:39:42",
+  "description": "## [2.0.0](https://github.com/f7119449-creator/Morphed-vlc/compare/v1.1.0...v2.0.0) (2026-12-25)\n\n### ⚠ BREAKING CHANGES\n\n* Release Morphe VLC 2.0.0.\n* release Morphe VLC 2.0.0\n\n### ✨ New Features\n\n* publish Morphe VLC 2.0.0 ([fccb08b](https://github.com/f7119449-creator/Morphed-vlc/commit/fccb08b56eca741961be09686b47833592d0fdb8))\n* release Morphe VLC 2.0.0 ([0f014c0](https://github.com/f7119449-creator/Morphed-vlc/commit/0f014c0ae0aee384db1dc8c43291ff9c84cd509c))",
+  "download_url": "https://github.com/f7119449-creator/Morphed-vlc/releases/download/v2.0.0/patches-2.0.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "2.0.0"
 }
