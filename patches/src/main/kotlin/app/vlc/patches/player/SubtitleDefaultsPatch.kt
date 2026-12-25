@@ -1,44 +1,70 @@
 package app.vlc.patches.player
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXmlOrNull
 import app.morphe.patcher.patch.stringOption
+import app.vlc.patches.misc.settings.MorpheCustomPreference
+import app.vlc.patches.misc.settings.MorphePreferenceCategory
+import app.vlc.patches.misc.settings.MorpheSwitchPreference
+import app.vlc.patches.misc.settings.MorphePreferenceRegistry.addScreen
+import app.vlc.patches.misc.settings.MorphePreferenceRegistry.addString
+import app.vlc.patches.misc.settings.morpheSettingsPatch
+import app.vlc.patches.player.subtitles.VLCOptionsLibOptionsFingerprint
 import app.vlc.patches.shared.Constants.COMPATIBILITY_VLC
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private const val FONT_EXTENSION_CLASS = "Lapp/vlc/extension/subtitles/SubtitleFontPatch;"
 
 /**
- * VLC adaptation of the Morphe YouTube "Captions" patch: changes the defaults
- * of the subtitle engine.
+ * The subtitles patch of the Morphe VLC patches, the VLC adaptation of the
+ * Morphe YouTube "Captions" patches ("Caption customization" and the
+ * font handling of the settings).
  *
- * Unlike YouTube, VLC already exposes a full subtitle styling UI
+ * <p>Unlike YouTube, VLC already exposes a full subtitle styling UI
  * (Settings > Subtitles): size, bold, color + opacity, background + opacity,
- * shadow, outline, encoding and preferred language. What the Morphe patch does
- * for YouTube - shipping nicer defaults instead of the plain ones - is done
- * here by editing the default values of the preference screen:
+ * shadow, outline, encoding and preferred language. This patch covers the two
+ * things VLC does not ship:
  *
- * https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/xml/preferences_subtitles.xml
- *
- * Keys touched (all verified in the file above, 3.x.x maintenance branch and
- * master):
- *
- * - `subtitles_bold`       (CheckBoxPreference, default false)
- * - `subtitles_size`       (ListPreference, default "16", entries 40 / 32 /
- *                            25 / 19 / 16 / 13 / 10 from @array/subtitles_size_values)
- * - `subtitles_background` (CheckBoxPreference, default false)
- *
- * IMPORTANT: `android:defaultValue` only applies when the preference has never
- * been written (fresh install or cleared data). Everything stays user-changeable
- * in VLC settings.
+ * <ul>
+ * <li><b>Nicer defaults (patch-time options)</b>: changes the default values
+ *     of res/xml/preferences_subtitles.xml - `subtitles_bold` (stock false),
+ *     `subtitles_size` (stock "16", entries 40 / 32 / 25 / 19 / 16 / 13 / 10
+ *     from @array/subtitles_size_values) and `subtitles_background` (stock
+ *     false). `android:defaultValue` applies only when the preference has
+ *     never been written, so everything stays user-changeable in VLC's own
+ *     settings.</li>
+ * <li><b>Custom font (extension, in-app settings)</b>: VLC renders subtitles
+ *     with libVLC's freetype renderer, which reads the {@code --freetype-font}
+ *     option from VLCOptions.getLibOptions(): the option value is first tried
+ *     as a file path and then as a family name. VLC has no font setting of
+ *     its own, so the patch hooks the return of the getter and lets the
+ *     extension append {@code --freetype-font=<path>} when the user picked a
+ *     font in the Morphe settings. The "Subtitles" screen hosts a switch and
+ *     a file picker (the extension class FontFilePreference), which copies a
+ *     picked .ttf/.otf into the app's private storage and validates it. A
+ *     picked font applies to media opened after the libVLC instance is
+ *     recreated, so the settings screen tells the user to restart playback.
+ *     The file stays in place across app updates, and turning the switch off
+ *     restores VLC's own font without deleting the file.</li>
+ * </ul>
  */
 @Suppress("unused")
 val subtitleDefaultsPatch = patch(
     name = "Subtitle defaults",
-    description = "Changes the default subtitle style: bold, size and boxed background. "
-        + "Inspired by the Morphe YouTube 'Captions' patch.",
+    description = "Changes the default subtitle style (bold, size, boxed background) " +
+            "and adds a setting to pick a .ttf or .otf font file for subtitles. The " +
+            "font applies to every video, on top of the size, color and outline " +
+            "settings of VLC itself. Inspired by the Morphe YouTube 'Captions' patches.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_VLC)
+
+    dependsOn(morpheSettingsPatch)
 
     val bold by booleanOption(
         key = "boldByDefault",
@@ -74,6 +100,7 @@ val subtitleDefaultsPatch = patch(
     )
 
     execute {
+        // The patch-time defaults of VLC's own subtitle settings.
         val targetSize = size
         if (targetSize != null && targetSize !in listOf("40", "32", "25", "19", "16", "13", "10")) {
             throw PatchException("Subtitle size must be one of 10 / 13 / 16 / 19 / 25 / 32 / 40 "
@@ -94,5 +121,52 @@ val subtitleDefaultsPatch = patch(
                     ?.setAttribute("android:defaultValue", "true")
             }
         } ?: throw PatchException("res/xml/preferences_subtitles.xml not found in this APK.")
+
+        // The Morphe settings screen of the custom font.
+        addScreen(
+            "subtitles",
+            title = "Subtitles",
+            summary = "How the subtitles are rendered.",
+            preferences = arrayOf(
+            MorphePreferenceCategory(
+                "Font",
+                MorpheSwitchPreference(
+                    key = "morphe_vlc_subtitle_font_enabled",
+                    title = "Use a custom subtitle font",
+                    summary = "Uses the picked font file for subtitles. Restart playback after changing this.",
+                ),
+                MorpheCustomPreference(
+                    key = "morphe_vlc_subtitle_font_file",
+                    title = "Font file",
+                    summary = "Pick a .ttf or .otf file from the device.",
+                    tag = "app.vlc.extension.settings.preference.FontFilePreference",
+                ),
+            ),
+        ))
+
+        // The strings the file picker of the extension shows.
+        addString("morphe_vlc_subtitle_font_none", "No font picked yet")
+        addString("morphe_vlc_subtitle_font_current", "Current font: %1\$s")
+        addString("morphe_vlc_subtitle_font_invalid", "That file is not a .ttf or .otf font")
+
+        // Append the font option to the list of libVLC options.
+        val libOptions = VLCOptionsLibOptionsFingerprint.method
+        val returns = libOptions.implementation?.instructions?.withIndex()
+            ?.filter { it.value.opcode == Opcode.RETURN_OBJECT }
+            ?.map { it.index }
+            ?: throw PatchException("getLibOptions has no code")
+
+        if (returns.isEmpty()) {
+            throw PatchException("getLibOptions has no return to inject at")
+        }
+
+        // The list register is the one the return reads.
+        returns.reversed().forEach { index ->
+            val register = libOptions.getInstruction<OneRegisterInstruction>(index).registerA
+            libOptions.addInstructions(
+                index,
+                "invoke-static { v$register }, $FONT_EXTENSION_CLASS->addFontOptions(Ljava/util/ArrayList;)V",
+            )
+        }
     }
 }

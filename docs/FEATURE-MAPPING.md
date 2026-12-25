@@ -44,6 +44,9 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
 - VLC native: tap-to-seek and drag-to-seek work out of the box; tapping the
   time labels toggles remaining/elapsed display (`toggleTimeDisplay` on
   `player_overlay_time`); bookmarks render as markers on the seekbar.
+- Update: implemented - the thumb side of the official **Custom seekbar
+  thumb** patch (in-app image/GIF picker, fit-seekbar scaling) is now part
+  of **"Seekbar customization"**.
 - Status: **Added - "Seekbar customization"**. Mechanism: sets
   `android:progressTint` / `android:secondaryProgressTint` /
   `android:progressBackgroundTint` / `android:thumbTint` and optional
@@ -71,7 +74,7 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
   res/layout/player_hud_right.xml. Several of these (`rewind`, `forward`,
   `playlist_previous`, `playlist_next`) are `gone` in the layout and only
   appear when the corresponding setting/playlist state allows it.
-- Status: **Added (as part of "Gestures & playback controls")** - unlocking
+- Status: **Added (as part of "Player gestures")** - unlocking
   `enable_seek_buttons` makes the rewind/forward overlay buttons appear, which
   is the closest VLC equivalent of the official "extra player buttons".
 - Roadmap: injecting a genuinely new overlay button (e.g. a bookmark chip)
@@ -150,7 +153,7 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
   (press-and-hold speed-up = the press-to-2x analog), `fastplay_speed`,
   `enable_seek_buttons`, `video_jump_delay`, `video_long_jump_delay`,
   `video_hud_timeout_in_s`, `lock_use_sensor`.
-- Status: **Added - "Gestures & playback controls"**. The gestures exist but
+- Status: **Added - "Player gestures"**. The gestures exist but
   the best ones ship disabled and are easy to miss: the patch turns
   `enable_fastplay` (plus its `fastplay_speed` strength, 11-80%),
   `enable_seek_buttons` and `enable_brightness_gesture` on by default, and
@@ -159,7 +162,7 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
   `app:key`). Defaults only apply when
   the preference has never been written (fresh install / cleared data) -
   documented in the patch.
-- **Update: implemented - "Advanced player gestures"** (bytecode + extension).
+- **Update: implemented - "Player gestures"** (bytecode + extension).
   A Morphe-style gesture engine is injected at the head of
   `VideoTouchDelegate.onTouchEvent` (matched by
   `onTouchEvent(MotionEvent)Z` + the `ScaleGestureDetector.onTouchEvent`
@@ -194,7 +197,7 @@ with `extendWith(...)`, because smali/resource patching cannot express it.
 - Status: **Added - "Subtitle defaults"**: bold, size (16/19/25/32/40) and
   boxed background defaults. Same "defaults only apply on fresh data" caveat as
   the gestures patch.
-- **Update: implemented - "Custom subtitle font"** (bytecode + extension). A
+- **Update: implemented - "Subtitle defaults" (custom font)** (bytecode + extension). A
   font picker (TTF/OTF, validated by file header) copies the picked font
   into the app's private storage, and a hook at the return of
   `VLCOptions.getLibOptions()` appends `--freetype-font=<path>` when the
@@ -272,9 +275,9 @@ patch's sub-settings - without adding any in-app preference UI to VLC.
 | True blur glass (nav bar, chips, menus) | RenderEffect hooks | inflate-hook key views, apply blur effect on Android 12+ |
 | Custom font file (app UI) | font asset | subtitles font is done (see 7); the app UI font would need a `fontFamily` default override |
 | In-app settings | done | "Morphe in-app settings" hosts Morphe screens inside VLC's own settings activity |
-| Custom seekbar thumb | done | "Custom seekbar thumb" injects into `AccessibleSeekBar.initialize()`, image/GIF picker + fit-seekbar scaling |
+| Custom seekbar thumb | done | "Seekbar customization" injects into `AccessibleSeekBar.initialize()`, image/GIF picker + fit-seekbar scaling |
 | Player icon styles | done | "Player icon style", six families, see section 4 |
-| Advanced gestures | done | "Advanced player gestures", see section 6 |
+| Advanced gestures | done | "Player gestures", see section 6 |
 | Rounded floating nav pill | new drawable | ship rounded translucent drawable, point `bottom_navigation_background` at it |
 | Seekbar thumbnail preview | frame extraction | `MediaMetadataRetriever` overlay while scrubbing (local files) |
 | Extra overlay buttons | inflate hook | `.mpe` view added to `quick_actions_container` ChipGroup |
@@ -286,7 +289,7 @@ source links are upstream.
 
 | Anchor | Where | Used by |
 |---|---|---|
-| `res/xml/preferences_video_controls.xml` keys `enable_fastplay`, `enable_seek_buttons`, `video_double_tap_jump_delay`, `save_brightness` | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/xml/preferences_video_controls.xml | Gestures & playback controls |
+| `res/xml/preferences_video_controls.xml` keys `enable_fastplay`, `enable_seek_buttons`, `video_double_tap_jump_delay`, `save_brightness` | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/xml/preferences_video_controls.xml | Player gestures |
 | `res/xml/preferences_subtitles.xml` keys `subtitles_bold`, `subtitles_size`, `subtitles_background` | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/xml/preferences_subtitles.xml | Subtitle defaults |
 | `res/layout/player_hud.xml`, `@+id/player_overlay_seekbar` (`AccessibleSeekBar`, `progressDrawable=@drawable/po_seekbar_video`, `thumb=@drawable/ic_seekbar_thumb`) | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/layout/player_hud.xml | Seekbar customization |
 | `res/layout/player_hud_right.xml` quick-action chips + `player_overlay_title` | https://github.com/videolan/vlc-android/blob/master/application/vlc-android/res/layout/player_hud_right.xml | Glass player controls, Appearance & snack bar |

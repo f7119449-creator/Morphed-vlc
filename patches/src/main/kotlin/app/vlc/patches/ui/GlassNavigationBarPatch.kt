@@ -107,7 +107,24 @@ val glassNavigationBarPatch = patch(
                 ?.let { editedDrawables++ }
         } ?: println("[GlassNavBar] dark bottom_navigation_background_dark.xml not found.")
 
-        labels?.let { mode ->
+        labels?.let { rawMode ->
+            // Morphe Manager remembers the values of previously chosen options
+            // across bundle versions, and bundles before 2.0 offered the legacy
+            // (invalid) enum entry "never" here, so a stale selection can still
+            // arrive as "never". Normalize every value that ever existed to the
+            // real enum entries of the material labelVisibilityMode attribute
+            // (unlabeled / labeled / selected / auto); anything else is rejected
+            // with a clear message instead of a binary-XML encode failure.
+            val mode = when (rawMode) {
+                "never", "unlabeled" -> "unlabeled"
+                "labeled" -> "labeled"
+                "selected" -> "selected"
+                "auto" -> "auto"
+                else -> throw PatchException(
+                    "The 'Item labels' option has the unknown value '$rawMode'. "
+                        + "Open the patch options in Morphe Manager and pick a value again.",
+                )
+            }
             var applied = 0
             resourceXmlOrNull("res/layout/main.xml")?.use { main ->
                 listOf("navigation", "navigation_rail").forEach { id ->
