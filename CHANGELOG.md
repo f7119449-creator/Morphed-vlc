@@ -1,3 +1,15 @@
+## [2.0.0](https://github.com/f7119449-creator/Morphed-vlc/compare/v1.1.0...v2.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* Release Morphe VLC 2.0.0.
+* release Morphe VLC 2.0.0
+
+### ✨ New Features
+
+* publish Morphe VLC 2.0.0 ([fccb08b](https://github.com/f7119449-creator/Morphed-vlc/commit/fccb08b56eca741961be09686b47833592d0fdb8))
+* release Morphe VLC 2.0.0 ([0f014c0](https://github.com/f7119449-creator/Morphed-vlc/commit/0f014c0ae0aee384db1dc8c43291ff9c84cd509c))
+
 ## [1.1.0](https://github.com/f7119449-creator/Morphed-vlc/compare/v1.0.0...v1.1.0) (2026-12-24)
 
 ### ✨ New Features

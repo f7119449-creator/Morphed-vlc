@@ -1,48 +1,7 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "patches": [
-    {
-      "name": "Advanced player gestures",
-      "description": "Adds Morphe-style player gestures to VLC: tap zones to seek, hold the sides to seek continuously, hold the center to speed up, an adjustable slide-to-seek and volume/brightness swipes with sensitivity, press-to-engage and haptics - all configurable in the Morphe settings.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.videolan.vlc",
-          "name": "VLC",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF8800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.4",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
     {
       "name": "Appearance & snack bar",
       "description": "Restyles the snack bar color and the player title font. Inspired by the Morphe 'Glass menus', 'Custom font' and 'Theme' patches.",
@@ -169,88 +128,6 @@
       ]
     },
     {
-      "name": "Custom seekbar thumb",
-      "description": "Adds settings to replace the seekbar thumb with a picked image or animated GIF, either scaled to fit the seekbar or at its own size.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.videolan.vlc",
-          "name": "VLC",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF8800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.4",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Custom subtitle font",
-      "description": "Adds a setting to pick a .ttf or .otf font file for subtitles. The font applies to the subtitles of every video, on top of the size, color and outline settings of VLC itself.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.videolan.vlc",
-          "name": "VLC",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF8800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.4",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Disable audio ducking",
       "description": "Keeps VLC at full volume when short notification sounds play over playback. VLC ducks its volume for notifications and hides the built-in toggle on Android 8+, so without this patch ducking cannot be turned off on modern Android.",
       "default": true,
@@ -331,93 +208,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Gestures & playback controls",
-      "description": "Enables VLC's hidden fast-play (press and hold to speed up), the rewind/forward seek buttons and the brightness gesture by default, and tunes the fast-play strength and double-tap seek distance. Inspired by the Morphe YouTube gesture patches.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.videolan.vlc",
-          "name": "VLC",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF8800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.4",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "enableFastplay",
-          "title": "Fast play by default",
-          "description": "Press and hold to temporarily speed up playback (VLC's answer to YouTube's press-to-speed-up). Applies on fresh installs / cleared data.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "fastplaySpeed",
-          "title": "Fast play speed (%)",
-          "description": "How much faster playback gets while fast play is held, 11 to 80 (VLC's SeekBarPreference range). Keep 20 for VLC's default.",
-          "required": false,
-          "type": "kotlin.Int",
-          "default": 20,
-          "values": null
-        },
-        {
-          "key": "seekButtons",
-          "title": "Show rewind / forward buttons",
-          "description": "Shows the seek buttons in the bottom player HUD, using the jump delay configured in VLC settings.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "brightnessGesture",
-          "title": "Brightness gesture by default",
-          "description": "Turns on the left-edge brightness swipe gesture on fresh installs (VLC ships it disabled).",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "doubleTapSeekSeconds",
-          "title": "Double-tap seek (seconds)",
-          "description": "Default jump distance for double-tap-to-seek, 5 to 60 seconds. Keep 10 to leave VLC's default untouched.",
-          "required": false,
-          "type": "kotlin.Int",
-          "default": 10,
-          "values": null
-        }
-      ]
     },
     {
       "name": "Glass navigation bar",
@@ -727,6 +517,93 @@
       "options": []
     },
     {
+      "name": "Player gestures",
+      "description": "The Morphe gesture family for VLC: enables the hidden fast-play (press and hold to speed up), the rewind/forward seek buttons and the brightness gesture by default, and adds tap zones to seek, hold-to-seek, hold-for-speed, an adjustable slide-to-seek and volume/brightness swipes with sensitivity and haptics - all configurable in the Morphe settings.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.videolan.vlc",
+          "name": "VLC",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF8800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "enableFastplay",
+          "title": "Fast play by default",
+          "description": "Press and hold to temporarily speed up playback (VLC's answer to YouTube's press-to-speed-up). Applies on fresh installs / cleared data.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "fastplaySpeed",
+          "title": "Fast play speed (%)",
+          "description": "How much faster playback gets while fast play is held, 11 to 80 (VLC's SeekBarPreference range). Keep 20 for VLC's default.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 20,
+          "values": null
+        },
+        {
+          "key": "seekButtons",
+          "title": "Show rewind / forward buttons",
+          "description": "Shows the seek buttons in the bottom player HUD, using the jump delay configured in VLC settings.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "brightnessGesture",
+          "title": "Brightness gesture by default",
+          "description": "Turns on the left-edge brightness swipe gesture on fresh installs (VLC ships it disabled).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "doubleTapSeekSeconds",
+          "title": "Double-tap seek (seconds)",
+          "description": "Default jump distance for double-tap-to-seek, 5 to 60 seconds. Keep 10 to leave VLC's default untouched.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 10,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Player icon style",
       "description": "Adds a setting to change the style of the player button icons (play, pause, previous, next, rewind, forward, ratio, menu, audio track) to an open-source icon family: Phosphor thin, light, regular and bold, Microsoft Fluent, or Ionic outline.",
       "default": false,
@@ -810,7 +687,7 @@
     },
     {
       "name": "Seekbar customization",
-      "description": "Sets a custom color and thickness for the video player seekbar and its thumb. Inspired by the Morphe YouTube 'Seekbar color' patch.",
+      "description": "Sets a custom color and thickness for the video player seekbar, and adds settings to replace its thumb with a picked image or animated GIF, scaled to fit the seekbar or at its own size. Inspired by the Morphe YouTube 'Seekbar color' and 'Custom seekbar thumb' patches.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -879,7 +756,7 @@
     },
     {
       "name": "Subtitle defaults",
-      "description": "Changes the default subtitle style: bold, size and boxed background. Inspired by the Morphe YouTube 'Captions' patch.",
+      "description": "Changes the default subtitle style (bold, size, boxed background) and adds a setting to pick a .ttf or .otf font file for subtitles. The font applies to every video, on top of the size, color and outline settings of VLC itself. Inspired by the Morphe YouTube 'Captions' patches.",
       "default": false,
       "category": null,
       "compatiblePackages": [
